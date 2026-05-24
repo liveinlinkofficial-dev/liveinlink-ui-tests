@@ -32,13 +32,19 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    credentialsId: 'github-credentials',
-                    url: 'https://github.com/liveinlinkofficial-dev/liveinlink-backend.git'
-            }
+    stage('Debug') {
+        steps {
+            sh 'pwd'
+            sh 'ls -la'
         }
+    }
+
+stage('Checkout') {
+    steps {
+        git branch: 'main',
+            url: 'https://github.com/liveinlinkofficial-dev/liveinlink-tests.git'
+    }
+}
 
         stage('Build') {
             steps {
