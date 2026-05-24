@@ -32,19 +32,19 @@ pipeline {
 
     stages {
 
-    stage('Debug') {
-        steps {
-            sh 'pwd'
-            sh 'ls -la'
-        }
-    }
+            stage('Debug') {
+                steps {
+                    sh 'pwd'
+                    sh 'ls -la'
+                }
+            }
 
-stage('Checkout') {
-    steps {
-        git branch: 'main',
-            url: 'https://github.com/liveinlinkofficial-dev/liveinlink-tests.git'
-    }
-}
+            stage('Checkout') {
+                steps {
+                    git branch: 'main',
+                    url: 'https://github.com/liveinlinkofficial-dev/liveinlink-tests.git'
+                }
+            }
 
         stage('Build') {
             steps {
