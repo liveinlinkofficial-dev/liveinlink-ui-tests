@@ -42,10 +42,8 @@ pipeline {
 
         stage('Build') {
             steps {
-                dir('liveinlink-tests') {
                     sh 'mvn clean compile -DskipTests'
                 }
-            }
         }
 
         stage('Run Tests') {
