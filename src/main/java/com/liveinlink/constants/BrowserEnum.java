@@ -4,6 +4,9 @@ public enum BrowserEnum {
     CHROME, FIREFOX, EDGE;
 
     public static BrowserEnum fromString(String browser) {
-        return BrowserEnum.valueOf(browser.toUpperCase());
+        if (browser == null || browser.trim().isEmpty()) {
+            return CHROME; // default to chrome
+        }
+        return BrowserEnum.valueOf(browser.trim().toUpperCase());
     }
 }

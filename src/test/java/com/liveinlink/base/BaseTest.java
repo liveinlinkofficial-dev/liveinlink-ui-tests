@@ -6,6 +6,7 @@ import com.liveinlink.driver.DriverManagerFactory;
 import com.liveinlink.utils.ConfigEnum;
 import com.liveinlink.utils.DriverHolder;
 import com.liveinlink.utils.ExtentReportManager;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
@@ -45,6 +46,26 @@ public class BaseTest {
     public static AtomicInteger passTestCasesCount  = new AtomicInteger(0);
     public static AtomicInteger failTestCasesCount  = new AtomicInteger(0);
     public static AtomicInteger skipTestCasesCount  = new AtomicInteger(0);
+
+    public static LinkedHashMap<String, String> linkedHashMapAuthAccountData =
+            new LinkedHashMap<>();
+
+    static {
+        // Load auth tokens into map at suite start
+        linkedHashMapAuthAccountData.put(
+                "AUTH_TOKEN_NEW_USER",
+                ConfigEnum.valueOf(ConfigEnum.AUTH_TOKEN_NEW_USER));
+        linkedHashMapAuthAccountData.put(
+                "AUTH_TOKEN_EXISTING_USER",
+                ConfigEnum.valueOf(ConfigEnum.AUTH_TOKEN_EXISTING_USER));
+    }
+
+    public synchronized void setAuthTokenAndNavigate(
+            WebDriver webDriver, String token, String path) {
+        setAuthToken(webDriver, token);
+        webDriver.get(ConfigEnum.valueOf(ConfigEnum.BASE_URL) + path);
+        logger.info("Navigated to: " + path);
+    }
 
     // ── Getters / Setters ──────────────────────────────────────────────────
     private void setDriverManager(DriverManagerAbstract dm) {
@@ -113,6 +134,12 @@ public class BaseTest {
                 " | Browser: " + browser + " | URL: " + baseUrl);
     }
 
+    public synchronized void setAuthToken(WebDriver webDriver, String token) {
+        webDriver.get(ConfigEnum.valueOf(ConfigEnum.BASE_URL));
+        ((JavascriptExecutor) webDriver).executeScript(
+                "window.localStorage.setItem('token', arguments[0]);", token);
+    }
+
     @BeforeSuite(alwaysRun = true)
     public void initReport() {
         reportsFolder = "reports/";
@@ -151,7 +178,9 @@ public class BaseTest {
                 " | Status: " + (result.getStatus() == ITestResult.SUCCESS ? "PASS" : "FAIL/SKIP"));
 
         try {
-            getDriverManager().quitDriver();
+            if (getDriverManager() != null) { // ← null check added
+                getDriverManager().quitDriver();
+            }
         } catch (Exception e) {
             logger.warning("Driver already closed: " + e.getMessage());
         } finally {

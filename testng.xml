@@ -5,7 +5,8 @@
     <test name="SmokeTests">
 
         <classes>
-            <class name=""/>
+            <class name="com.liveinlink.tests.LoginTest"/>
+
         </classes>
 
     </test>

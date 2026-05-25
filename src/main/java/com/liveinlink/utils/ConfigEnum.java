@@ -5,7 +5,12 @@ public enum ConfigEnum {
     ENVIRONMENT,
     BASE_URL,
     WAIT_TIMEOUT,
-    HEADLESS;
+    HEADLESS,
+    AUTH_TOKEN_NEW_USER,      // ← add
+    AUTH_TOKEN_EXISTING_USER, // ← add
+    TEST_PHONE_NEW_USER,      // ← add
+    TEST_PHONE_EXISTING_USER, // ← add
+    TEST_OTP;
 
     private static java.util.Properties props;
 
