@@ -16,7 +16,7 @@ public class OtpPage extends BasePage {
     @FindBy(xpath = "//button[contains(text(),'Verify')]")
     private WebElement verifyButton;
 
-    @FindBy(css = ".error-message")
+    @FindBy(css = "[data-testid='otp-error']")   // was ".error-message", which the page never had
     private WebElement errorMessage;
 
     @FindBy(xpath = "//*[contains(text(),'Welcome')]")
@@ -51,6 +51,10 @@ public class OtpPage extends BasePage {
 
     public boolean isErrorDisplayed() {
         return isDisplayed(errorMessage);
+    }
+
+    public String getErrorText() {
+        return isDisplayed(errorMessage) ? errorMessage.getText().trim() : "";
     }
 
     public boolean isLoginSuccessful() {

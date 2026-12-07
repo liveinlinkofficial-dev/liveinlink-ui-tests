@@ -5,8 +5,42 @@
     <test name="SmokeTests">
 
         <classes>
+            <class name="com.liveinlink.tests.LandingPageTest"/>
             <class name="com.liveinlink.tests.LoginTest"/>
-
+            <class name="com.liveinlink.tests.PhoneCountryCodeTest"/>
+            <class name="com.liveinlink.tests.BrandLogoTest"/>
+            <class name="com.liveinlink.tests.ProfileHubTest"/>
+            <class name="com.liveinlink.tests.PricingTest"/>
+            <class name="com.liveinlink.tests.ProfileSetupEditTest"/>
+            <class name="com.liveinlink.tests.DeleteAccountTest"/>
+            <class name="com.liveinlink.tests.LegalPagesTest"/>
+            <class name="com.liveinlink.tests.BlockReportTest"/>
+            <class name="com.liveinlink.tests.LikeVisitTest"/>
+            <class name="com.liveinlink.tests.ChatTest"/>
+            <class name="com.liveinlink.tests.WelcomeTaglineTest"/>
+            <class name="com.liveinlink.tests.PageHeaderTest"/>
+            <class name="com.liveinlink.tests.SignupAnswersTest"/>
+            <class name="com.liveinlink.tests.InclusiveCopyTest"/>
+            <class name="com.liveinlink.tests.ContactsHubTest"/>
+            <class name="com.liveinlink.tests.RealMembersTest"/>
+            <class name="com.liveinlink.tests.LiveInReadinessTest"/>
+            <class name="com.liveinlink.tests.OtpCooldownTest"/>
+            <class name="com.liveinlink.tests.NotificationsTest"/>
+            <class name="com.liveinlink.tests.AdminReportsTest"/>
+            <class name="com.liveinlink.tests.FeedbackTest"/>
+            <class name="com.liveinlink.tests.AccountLoginTest"/>
+            <class name="com.liveinlink.tests.RoutingTest"/>
+            <class name="com.liveinlink.tests.InterestsTest"/>
+            <class name="com.liveinlink.tests.SafetyCentreTest"/>
+            <class name="com.liveinlink.tests.MoveInTest"/>
+            <class name="com.liveinlink.tests.QuickStartTest"/>
+            <class name="com.liveinlink.tests.NavigationConsistencyTest"/>
+            <class name="com.liveinlink.tests.DashboardTest"/>
+            <class name="com.liveinlink.tests.BackToDashboardTest"/>
+            <class name="com.liveinlink.tests.MembersPagingTest"/>
+            <class name="com.liveinlink.tests.CompatibilityQuizTest"/>
+            <class name="com.liveinlink.tests.CompatibilityProfileTest"/>
+            <class name="com.liveinlink.tests.AdvancedSearchTest"/>
         </classes>
 
     </test>

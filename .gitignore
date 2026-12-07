@@ -37,3 +37,17 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# ── Secrets: never commit (added 2026-11-16) ──
+firebase-service-account*.json
+*-service-account*.json
+*.pem
+*.p12
+*.key
+.env
+.env.*
+!.env.example
+application-local.yml
+application-secrets.yml
+
+# Test run output (HTML reports with screenshots), not source
+reports/
